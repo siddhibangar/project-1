@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock with Alarm</title>
+        
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+         background-image: url(siddhesh1.jpg);
+        color: #333;
+        padding-top: 30vh;
+        margin: 0;
+    }
+    
+    .clock {
+        font-size: 88px; 
+        margin-top: 20px;
+        color: #dfd6d6; 
+    }
+    
+    #alarmTime {
+        width: 20%;
+        height: 8vh;
++        font-size: 25px; 
+        border-radius: 5px; 
+        border: 2px solid #000; 
+        padding: 5px;
+    }
+    
+    button {
+        width: 12%;
+        height: 5vh;
+        font-size: 18px; 
+        color: white;
+        background-color: #1E90FF; 
+        border: none;
+        border-radius: 5px; 
+        cursor: pointer;
+    }
+    
+    button:hover {
+        background-color: #104E8B; 
+    }
+    
+    .alarm-options {
+        margin-top: 20px;
+        display: none; 
+    }
+    
+    .alarm-options button {
+        width: 15%;
+        height: 6vh;
+        font-size: 20px; 
+        background-color: #FF6347; 
+        margin: 0 10px;
+    }
+    
+    .alarm-options button:hover {
+        background-color: #101211; 
+    }
+
+    .buttons{
+        margin-top: 20px;
+    }
+    </style>
+</head>
+<body>
+    <div id="clock" class="clock"></div>
+    <input type="time" id="alarmTime">
+    <div class="buttons">
+    <button id="setbtn" onclick="setAlarm()">Set Alarm</button>
+    <button id="cnclbtn" onclick="cancelAlarm()">Cancel Alarm</button>
+</div>
+
+    <div class="alarm-options" id="alarmOptions">
+        <button onclick="snoozeAlarm()">Snooze</button>
+        <button onclick="stopAlarm()">Stop</button>
+    </div>
+
+    <audio id="alarmSound" src="Ekadantaya-Vakratundaya (1).mp3"></audio>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const timeStr = now.toTimeString().slice(0, 8); 
+            document.getElementById('clock').textContent = timeStr;
+
+            if (alarmTime && timeStr.slice(0, 5) === alarmTime) {
+                document.getElementById('alarmSound').play();
+                document.getElementById('alarmOptions').style.display = 'block'; 
+                alarmTime = null; 
+            }
+        }
+
+        let alarmTime = null;
+        function setAlarm() {
+            alarmTime = document.getElementById('alarmTime').value;
+            if (alarmTime) alert('Alarm set for ' + alarmTime);
+            else{
+                alert("Please select valid time");
+            }
+        }
+
+        function cancelAlarm(){
+            alarmTime = null;
+            document.getElementById('alarmTime').value = alarmTime;
+            alert('Alarm Cancelled');
+        }
+
+        function snoozeAlarm() {
+            const snoozeMinutes = 1; 
+            const now = new Date();
+            now.setMinutes(now.getMinutes() + snoozeMinutes); 
+            alarmTime = now.toTimeString().slice(0, 5); 
+            document.getElementById('alarmSound').pause(); 
+            document.getElementById('alarmOptions').style.display = 'none'; 
+            alert('Snoozed for 1 minutes');
+        }
+
+        function stopAlarm() {
+            document.getElementById('alarmSound').pause(); 
+            document.getElementById('alarmSound').currentTime = 0; 
+            document.getElementById('alarmOptions').style.display = 'none';
+            alarmTime = null; 
+            document.getElementById('alarmTime').value = alarmTime;
+            alert('Alarm stopped');
+        }
+
+        setInterval(updateClock, 1000); 
+    </script>
+</body>
+</html>
